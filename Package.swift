@@ -20,8 +20,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "MTAnalytics",
-            url: "https://packages.a.mts.ru/repository/apple-sdk/ios-sdk/build/MTAnalytics-6.6.0.zip",
-            checksum: "a52b9a85ba2231c176d9af2b5d30e7c4ec2fc21328baea462507c8b1066581f6"
+            url: "https://packages.a.mts.ru/repository/apple-sdk/ios-sdk/build/MTAnalytics-6.7.0.zip",
+            checksum: "64ca1d6fae26dd388245fdf0d7a8ad76178845f9676c859965324dc2040a5086"
          )
     ]
 )

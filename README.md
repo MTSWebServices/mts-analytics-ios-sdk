@@ -18,7 +18,7 @@
 1. Добавьте зависимость в **Package.swift**
 ```
 .dependencies: [
-    .package(url: "https://github.com/MTSWebServices/mts-analytics-ios-sdk", from: "6.6.0")
+    .package(url: "https://github.com/MTSWebServices/mts-analytics-ios-sdk", from: "6.7.0")
 ],
 ```
 2. В секции **targets** подключите модуль SDK:
@@ -34,13 +34,13 @@
 ### Cocoapods
 1. Чтобы добавить библиотеку MTAnalytics в проект, через CocoaPods добавьте в Podfile:
 ```ruby
-pod 'MTAnalytics',  '~> 6.6.0'
+pod 'MTAnalytics',  '~> 6.7.0'
 ```
 
 Теперь при установке MTAnalytics через Cocoapods, начиная с **5.3.0**, необходимо указывать **pod GRDB** таким образом:
 ```ruby
 pod 'GRDB.swift', git: 'https://github.com/groue/GRDB.swift.git', tag: 'v6.29.3'
-pod 'MTAnalytics', '~> 6.6.0'
+pod 'MTAnalytics', '~> 6.7.0'
 ```
 
 2. Далее устанавливаем ссылку на библиотеку MTAnalytics в Podfile:
@@ -209,6 +209,9 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 Подробная инструкция: [<u>Конфигурация</u>](https://a.mts.ru/support/analytics-software/app-sdk-setup/ios-sdk#шаг-3-конфигурация-библиотеки)
 
 **Отправка событий:** Чтобы собирать аналитику пользовательских действий в приложении, настройте отправку событий SDK. События могут описывать клики, просмотры экранов, открытия функций.
+Подробности см.: [<u>Events</u>](https://a.mts.ru/support/analytics-software/app-sdk-setup/data-collection/mapping/app)
+
+**Приоритетные (expedited) события:** Для важных событий (например, завершение регистрации или покупки) доступна отправка с приоритетом — событие уходит немедленно одним запросом, не дожидаясь формирования батча. При недоступности сети, отключённом трафике или превышении лимитов (50 на сессию, 300 в сутки) событие автоматически сохраняется и передаётся обычным конвейером.
 Подробности см.: [<u>Events</u>](https://a.mts.ru/support/analytics-software/app-sdk-setup/data-collection/mapping/app)
 
 **Подключение Crashlytics:** MTAnalytics SDK поддерживает интеграцию с Crashlytics, чтобы отслеживать сбои и падения приложения.

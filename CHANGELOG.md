@@ -1,16 +1,25 @@
 # Changelog
 
+## v.6.7.0 - Dec 3, 2026
+
+### Added
+- Добавлено новое автоматическое событие, фиксирующее факт ответа MTSA Link Manager после перехода по короткой ссылке МТСА.
+
+### Removed
+- Удалено автоматическое событие `shortlink`, отправлявшееся при вызове `resolveLink` до получения ответа Link Manager.
+
+### Fixed
+- Подняты версии уязвимых ruby gems для fastlane.
+
 ## v.6.6.0 - Oct 29, 2026
 
 ### Added
-
 - Добавлены методы `trackExpedited(eventName:parameters:)` и `trackExpedited(event:)` для отправки приоритетных (expedited) событий: событие отправляется немедленно отдельным запросом, без накопления батча.
 - При недоступности сети, отключённом трафике (`networkTraffic`), превышении лимитов (50 на сессию, 300 в сутки на flowId) или ошибке отправки событие сохраняется в общую таблицу событий и передаётся обычным конвейером отправки.
 
 ## v.6.5.1 - Oct 14, 2026
 
 ### Fixed
-
 - Исправлены race condition в `MTDeviceParamsReporter`:
   - Устранён data race при одновременном вызове `start(sessionId:)` с разных потоков (SIGABRT).
   - Сбор параметров `isOnCall`, `appState`, `orientation`, `batteryLevel` перенесён на главный поток через `MainActor.run` (SIGSEGV).
@@ -19,13 +28,10 @@
 ## v.6.5.0 - Jul 15, 2026
 
 ### Added
-
 - Добавлен метод `MTAnalyticsApp.metricsExporter(_:)` для создания потоков экспорта метрик с переданной конфигурацией `MTAnalyticsConfiguration`.
 - Добавлен публичный API для получения активных потоков экспорта метрик на основе явной конфигурации.
 
-
 ### Fixed
-
 - Внесены общие исправления, улучшения производительности и внутренние оптимизации.
 
 ## v.6.4.0 - Mar 31, 2026
@@ -76,7 +82,6 @@
 
 ### Added
 - Добавлено поле `timestamp` в `MTAppEvent`
-
 
 ## v.5.3.1 - Sep 11, 2025
 
@@ -132,7 +137,6 @@
 ## v.5.0.0 - April 2, 2025
 
 ### Changed
-
 - Breaking: MTMetricsConfiguration переименован на MTAnalyticsConfiguration
 - Breaking: MTMetricsApp переименован на MTAnalyticsApp
 - Breaking: метод resolveLink перенесен в linkResolver
